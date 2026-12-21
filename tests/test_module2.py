@@ -1,6 +1,6 @@
 """
 Unit tests for Module 2 (Round Robin, Priority with aging).
-OWNER: [Member 2 - full name]
+OWNER: Godwin Dzotepe (224IT02001267)
 
 Every expected value below was worked out by hand.
 """

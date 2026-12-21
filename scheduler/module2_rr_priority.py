@@ -1,7 +1,7 @@
 """
 Module 2 - Round Robin (adjustable quantum) and Priority scheduling with aging
 
-OWNER: [Member 2 - full name]
+OWNER: Godwin Dzotepe (224IT02001267)
 
 Round Robin  every process gets at most `quantum` time units, then goes to the
              back of the ready queue. Rule for ties: a process that ARRIVES at

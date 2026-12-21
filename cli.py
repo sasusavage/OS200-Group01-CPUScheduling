@@ -1,7 +1,7 @@
 """
 cli.py - run the simulator in the terminal (no browser needed).
 
-SHARED FILE - written by [Member 2 - full name]
+SHARED FILE - written by Godwin Dzotepe (224IT02001267)
 
 Examples:
     python cli.py test_inputs/class_example.csv

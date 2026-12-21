@@ -1,7 +1,7 @@
 """
 compare.py - runs every algorithm on the same input and builds the comparison table.
 
-SHARED FILE - written by [Member 2 - full name]
+SHARED FILE - written by Godwin Dzotepe (224IT02001267)
 """
 from .module1_fcfs_sjf import fcfs, sjf, srtf
 from .module2_rr_priority import priority_aging, round_robin
