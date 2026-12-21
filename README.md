@@ -57,7 +57,7 @@ python cli.py --help
 python -m unittest -v
 ```
 
-There are 26 tests. Each module's file checks answers worked out by hand from the class examples
+There are 29 tests. Each module's file checks answers worked out by hand from the class examples
 (Silberschatz, *Operating System Concepts*):
 
 | File | Owner | Hand-worked cases |
@@ -66,6 +66,7 @@ There are 26 tests. Each module's file checks answers worked out by hand from th
 | `tests/test_module2.py` | Member 2 | RR q=4 (avg wait 5.67), new arrival goes before the preempted process, priority (avg wait 8.2), aging stops starvation |
 | `tests/test_module3.py` | Member 3 | MLFQ demotion trace, higher-queue preemption, boost, context-switch cost on FCFS and RR |
 | `tests/test_loader.py` | shared | CSV/JSON parsing, bad input rejected, every test input runs |
+| `tests/test_invariants.py` | shared | Rules true for every algorithm: turnaround/waiting/response formulas, every process finishes once, a lone process never waits |
 
 ## Input format
 
