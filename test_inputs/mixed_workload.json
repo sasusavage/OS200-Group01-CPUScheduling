@@ -1,0 +1,12 @@
+{
+  "description": "Mixed workload: short interactive jobs, two long CPU-bound jobs, and a late arrival after the CPU has gone idle.",
+  "processes": [
+    {"pid": "P1", "arrival": 0,  "burst": 7,  "priority": 3},
+    {"pid": "P2", "arrival": 2,  "burst": 4,  "priority": 1},
+    {"pid": "P3", "arrival": 4,  "burst": 1,  "priority": 4},
+    {"pid": "P4", "arrival": 5,  "burst": 4,  "priority": 2},
+    {"pid": "P5", "arrival": 6,  "burst": 10, "priority": 5},
+    {"pid": "P6", "arrival": 9,  "burst": 2,  "priority": 1},
+    {"pid": "P7", "arrival": 35, "burst": 3,  "priority": 2}
+  ]
+}

@@ -1,0 +1,9 @@
+# Edge case (ties and gaps): P1 and P2 are identical, P4 arrives exactly when a Round Robin quantum of 2 expires,
+# P3 is a 1-unit job, and the CPU sits idle from t=12 until P5 and P6 arrive together at t=20.
+pid,arrival,burst,priority
+P1,0,4,2
+P2,0,4,2
+P3,2,1,1
+P4,4,3,2
+P5,20,2,3
+P6,20,2,3
