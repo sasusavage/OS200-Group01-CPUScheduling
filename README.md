@@ -6,7 +6,7 @@ the CPU and ready queue are doing, and compares the results in one table with ch
 | Member | GitHub | Module owned |
 |---|---|---|
 | Sasu Isaac Osafo | [@sasusavage](https://github.com/sasusavage) | **Module 1:** FCFS, SJF, SRTF |
-| Godwin Dzotepe (224IT02001267) | `@github-username` | **Module 2:** Round Robin (set the quantum), Priority with aging |
+| Godwin Dzotepe (224IT02001267) | [@Godwin-Dzotepe](https://github.com/Godwin-Dzotepe) | **Module 2:** Round Robin (set the quantum), Priority with aging |
 | [Member 3 full name] | `@github-username` | **Module 3:** MLFQ and context-switch cost |
 
 Shared work (each file names its author at the top): input loader (Member 1), comparison table and
