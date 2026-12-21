@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS200 CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Visual display: Gantt + playback [Member 1], comparison + charts [Member 2], analysis + code tab [Member 3] -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="title">CPU Scheduling Simulator</div>
+      <div class="subtitle">OS200 · Group 01 · Valley View University</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="sim" role="tab">Simulator</button>
+      <button class="tab" data-tab="analysis" role="tab">Analysis</button>
+      <button class="tab" data-tab="code" role="tab">Code</button>
+    </nav>
+    <div class="clock" aria-label="Live clock">
+      <div id="clock-time">--:--:--</div>
+      <div id="clock-date"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= SIMULATOR ======================= -->
+    <section id="tab-sim" class="tabpanel active">
+      <div class="grid-top">
+        <div class="card">
+          <h2>Input</h2>
+          <div class="row">
+            <label class="field grow">Test input file
+              <select id="dataset">
+                {% for d in datasets %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="button secondary upload">Upload CSV / JSON
+              <input type="file" id="upload" accept=".csv,.json" hidden>
+            </label>
+          </div>
+          <p id="description" class="muted"></p>
+          <table class="data compact" id="input-table">
+            <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Parameters <span class="muted small">change any value and every algorithm re-runs</span></h2>
+          <div class="param-group">
+            <div class="group-label">Round Robin &amp; Priority <span class="muted">(Module 2)</span></div>
+            <label class="field">Time quantum <input type="number" id="quantum" min="1" value="{{ defaults.quantum }}"></label>
+            <label class="field">Aging interval <span class="hint">0 = off</span><input type="number" id="aging_interval" min="0" value="{{ defaults.aging_interval }}"></label>
+            <label class="check"><input type="checkbox" id="priority_preemptive" {% if defaults.priority_preemptive %}checked{% endif %}> Preemptive priority</label>
+          </div>
+          <div class="param-group">
+            <div class="group-label">MLFQ &amp; context switches <span class="muted">(Module 3)</span></div>
+            <label class="field">Q0 quantum <input type="number" id="q0" min="1" value="{{ defaults.q0 }}"></label>
+            <label class="field">Q1 quantum <input type="number" id="q1" min="1" value="{{ defaults.q1 }}"></label>
+            <label class="field">Boost every <span class="hint">0 = off</span><input type="number" id="boost" min="0" value="{{ defaults.boost }}"></label>
+            <label class="field">Context-switch cost <input type="number" id="cs_cost" min="0" value="{{ defaults.cs_cost }}"></label>
+          </div>
+          <div class="row end">
+            <span id="status" class="muted small" role="status"></span>
+            <button id="run" class="button">Run simulation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Comparison <span class="muted small">same input, every algorithm · <b>bold</b> = best in column · "was" = previous run</span></h2>
+        <div class="table-scroll"><table class="data" id="compare-table"></table></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <h2>Gantt charts, step by step</h2>
+          <div class="player">
+            <button class="button secondary icon" id="step-back" title="Step back one time unit">&#9664;&#9664;</button>
+            <button class="button secondary" id="play">&#9654; Play</button>
+            <button class="button secondary icon" id="step-fwd" title="Step forward one time unit">&#9654;&#9654;</button>
+            <input type="range" id="scrub" min="0" value="0" aria-label="Time">
+            <span class="time-readout">t = <b id="t-now">0</b></span>
+            <label class="field inline">Speed
+              <select id="speed"><option value="900">slow</option><option value="450" selected>normal</option><option value="150">fast</option></select>
+            </label>
+          </div>
+        </div>
+        <div id="gantts"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="card" id="detail">
+        <div class="row between">
+          <h2>Inside <span id="detail-name"></span> at t = <span id="detail-t">0</span></h2>
+          <span class="muted small">click a Gantt row to pick an algorithm</span>
+        </div>
+        <div class="grid-detail">
+          <div>
+            <h3>CPU and ready queue</h3>
+            <div id="queues"></div>
+            <h3>Process results</h3>
+            <table class="data compact" id="proc-table"></table>
+          </div>
+          <div>
+            <h3>Event log</h3>
+            <ol id="events" class="events"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ANALYSIS ======================= -->
+    <section id="tab-analysis" class="tabpanel">
+      <div class="card">
+        <h2>Round Robin: what the time quantum changes <span class="muted small">(Module 2)</span></h2>
+        <p class="muted">Every quantum from 1 up to the longest burst, on the current input. The dashed line is the quantum set in Parameters.</p>
+        <div class="grid-2">
+          <div><h3>Average waiting and response time</h3><div id="chart-q-times" class="chart"></div></div>
+          <div><h3>Context switches</h3><div id="chart-q-switches" class="chart"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Context-switch cost: what the overhead does <span class="muted small">(Module 3)</span></h2>
+        <p class="muted">Each switch costs this many time units with no process running. In both tables a darker cell is worse: lower utilisation, longer turnaround.</p>
+        <div class="grid-2">
+          <div><h3>CPU utilisation (%)</h3><div class="table-scroll"><table class="data heat" id="cs-util"></table></div></div>
+          <div><h3>Average turnaround time</h3><div class="table-scroll"><table class="data heat" id="cs-tat"></table></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CODE ======================= -->
+    <section id="tab-code" class="tabpanel">
+      <div class="card">
+        <div class="row">
+          <label class="field">File
+            <select id="source-select">
+              {% for s in sources %}<option>{{ s }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="field">Text size
+            <select id="code-size"><option value="14px">normal</option><option value="17px" selected>large</option><option value="20px">huge</option></select>
+          </label>
+          <span id="source-path" class="muted small grow"></span>
+          <button id="run-tests" class="button secondary">Run unit tests</button>
+        </div>
+        <pre id="test-output" class="code test-output" hidden></pre>
+        <pre id="source" class="code"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="error" class="toast" role="alert" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
