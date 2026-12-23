@@ -18,7 +18,7 @@ Rules:
      so long jobs stuck in Q2 cannot starve. boost = 0 turns it off.
 
 Context-switch cost: the engine charges `cs_cost` time units of pure overhead
-(the red CS blocks) each time the CPU changes process. context_switch_sweep()
+(the dark CS blocks) each time the CPU changes process. context_switch_sweep()
 measures how CPU utilisation and turnaround get worse as that cost grows.
 """
 from collections import deque

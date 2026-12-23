@@ -32,7 +32,7 @@
           <h2>Input</h2>
           <div class="row">
             <label class="field grow">Test input file
-              <select id="dataset">
+              <select id="dataset" autocomplete="off">
                 {% for d in datasets %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
               </select>
             </label>
@@ -51,16 +51,16 @@
           <h2>Parameters <span class="muted small">change any value and every algorithm re-runs</span></h2>
           <div class="param-group">
             <div class="group-label">Round Robin &amp; Priority <span class="muted">(Module 2)</span></div>
-            <label class="field">Time quantum <input type="number" id="quantum" min="1" value="{{ defaults.quantum }}"></label>
-            <label class="field">Aging interval <span class="hint">0 = off</span><input type="number" id="aging_interval" min="0" value="{{ defaults.aging_interval }}"></label>
-            <label class="check"><input type="checkbox" id="priority_preemptive" {% if defaults.priority_preemptive %}checked{% endif %}> Preemptive priority</label>
+            <label class="field">Time quantum <input autocomplete="off" type="number" id="quantum" min="1" value="{{ defaults.quantum }}"></label>
+            <label class="field">Aging interval <span class="hint">0 = off</span><input autocomplete="off" type="number" id="aging_interval" min="0" value="{{ defaults.aging_interval }}"></label>
+            <label class="check"><input autocomplete="off" type="checkbox" id="priority_preemptive" {% if defaults.priority_preemptive %}checked{% endif %}> Preemptive priority</label>
           </div>
           <div class="param-group">
             <div class="group-label">MLFQ &amp; context switches <span class="muted">(Module 3)</span></div>
-            <label class="field">Q0 quantum <input type="number" id="q0" min="1" value="{{ defaults.q0 }}"></label>
-            <label class="field">Q1 quantum <input type="number" id="q1" min="1" value="{{ defaults.q1 }}"></label>
-            <label class="field">Boost every <span class="hint">0 = off</span><input type="number" id="boost" min="0" value="{{ defaults.boost }}"></label>
-            <label class="field">Context-switch cost <input type="number" id="cs_cost" min="0" value="{{ defaults.cs_cost }}"></label>
+            <label class="field">Q0 quantum <input autocomplete="off" type="number" id="q0" min="1" value="{{ defaults.q0 }}"></label>
+            <label class="field">Q1 quantum <input autocomplete="off" type="number" id="q1" min="1" value="{{ defaults.q1 }}"></label>
+            <label class="field">Boost every <span class="hint">0 = off</span><input autocomplete="off" type="number" id="boost" min="0" value="{{ defaults.boost }}"></label>
+            <label class="field">Context-switch cost <input autocomplete="off" type="number" id="cs_cost" min="0" value="{{ defaults.cs_cost }}"></label>
           </div>
           <div class="row end">
             <span id="status" class="muted small" role="status"></span>
@@ -85,7 +85,7 @@
             <input type="range" id="scrub" min="0" value="0" aria-label="Time">
             <span class="time-readout">t = <b id="t-now">0</b></span>
             <label class="field inline">Speed
-              <select id="speed"><option value="900">slow</option><option value="450" selected>normal</option><option value="150">fast</option></select>
+              <select id="speed" autocomplete="off"><option value="900">slow</option><option value="450" selected>normal</option><option value="150">fast</option></select>
             </label>
           </div>
         </div>
@@ -138,7 +138,7 @@
       <div class="card">
         <div class="row">
           <label class="field">File
-            <select id="source-select">
+            <select id="source-select" autocomplete="off">
               {% for s in sources %}<option>{{ s }}</option>{% endfor %}
             </select>
           </label>

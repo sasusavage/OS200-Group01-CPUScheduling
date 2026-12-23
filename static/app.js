@@ -438,6 +438,7 @@ $("run-tests").addEventListener("click", async () => {
     const data = await res.json();
     out.textContent = data.output.trim();
     out.classList.toggle("failed", !data.ok);
+    out.scrollTop = out.scrollHeight;  // show the "Ran N tests ... OK" summary straight away
   } catch (e) {
     out.textContent = "Could not run the tests: " + e.message;
   }
